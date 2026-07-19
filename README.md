@@ -33,7 +33,7 @@ both the UI and the API.
 
 **Try it**
 
-Type a Codeforces handle (e.g. your own: `anshthapliyal72`) into the search box
+Type a Codeforces handle (e.g. my own: `anshthapliyal72`) into the search box
 and hit Track. You should see your rating history plotted as a line chart, plus
 a table of every rated contest.
 
