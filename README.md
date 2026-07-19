@@ -1,4 +1,5 @@
 # CP Tracker (MVP)
+**Live demo:** https://cp-tracker-ytoi.onrender.com
 
 A small full-stack app that pulls a Codeforces user's rating history from the
 public Codeforces API and displays it as a chart, with a table of contest-by-contest
@@ -66,18 +67,16 @@ whatever name you give it.)
 the server, and checks that both `/api/health` and the static frontend actually
 respond. It's a smoke test, not a full test suite — but it proves the app boots
 and serves correctly on a clean machine, not just "on my laptop."
+## Deployment
 
-## Deploying (DigitalOcean App Platform, via GitHub Student Pack credit)
+Deployed on [Render](https://render.com) as a single Web Service:
+- Root directory: `backend`
+- Build command: `npm install`
+- Start command: `npm start`
+- Auto-deploys on every push to `main`
 
-1. Claim the $200 DigitalOcean credit at education.github.com/pack (requires a
-   *new* DigitalOcean account — existing accounts don't qualify).
-2. In DigitalOcean, create an **App Platform** app → "Create App from GitHub" →
-   select this repo.
-3. Set the **source directory** to `backend`, build command to `npm install`,
-   run command to `npm start`. App Platform auto-detects the Node.js buildpack.
-4. Deploy. Every push to `main` redeploys automatically.
-5. (Optional) Point your free Namecheap `.me` domain (also in the Student Pack)
-   at the app once it's live, via App Platform's custom domain settings.
+Live at: https://cp-tracker-ytoi.onrender.com
+
 
 ## Natural next steps (good follow-up commits)
 
@@ -89,3 +88,6 @@ and serves correctly on a clean machine, not just "on my laptop."
   in-memory `Map` used here (which resets every time the server restarts)
 - Deploy it (Render, Railway, or similar free tier) so you have a live link,
   not just local code, to share
+
+> Note: hosted on Render's free tier, which sleeps after inactivity — the first
+> load after a period of no traffic can take 20-30 seconds to spin back up.
