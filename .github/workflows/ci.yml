@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Start server
+        run: nohup npm start > server.log 2>&1 &
+
+      - name: Wait for server to be ready
+        run: |
+          for i in {1..10}; do
+            if curl -sf http://localhost:4000/api/health; then
+              echo "Server is up"
+              exit 0
+            fi
+            echo "Waiting for server..."
+            sleep 1
+          done
+          echo "Server never came up"
+          cat server.log
+          exit 1
+
+      - name: Health check
+        run: curl -sf http://localhost:4000/api/health
+
+      - name: Static frontend is served
+        run: curl -sf http://localhost:4000/index.html | grep -q "CP Tracker"

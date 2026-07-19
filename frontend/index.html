@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CP Tracker</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      margin: 0;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    h1 { margin-bottom: 0.25rem; }
+    .subtitle { color: #94a3b8; margin-bottom: 1.5rem; }
+    .search-bar {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+    input {
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 1rem;
+      width: 240px;
+    }
+    button {
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      border: none;
+      background: #3b82f6;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #2563eb; }
+    #profile {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    #profile img { border-radius: 50%; width: 56px; height: 56px; }
+    #profile .rating { font-size: 1.3rem; font-weight: 700; }
+    #chart-container {
+      width: 100%;
+      max-width: 800px;
+      background: #1e293b;
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    #error { color: #f87171; margin-top: 1rem; }
+    #history-table {
+      width: 100%;
+      max-width: 800px;
+      margin-top: 1.5rem;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    #history-table th, #history-table td {
+      text-align: left;
+      padding: 0.4rem 0.6rem;
+      border-bottom: 1px solid #334155;
+    }
+  </style>
+</head>
+<body>
+  <h1>CP Tracker</h1>
+  <p class="subtitle">Codeforces rating history, at a glance</p>
+
+  <div class="search-bar">
+    <input id="handle-input" placeholder="Codeforces handle (e.g. anshthapliyal72)" />
+    <button id="search-btn">Track</button>
+  </div>
+
+  <div id="profile"></div>
+  <div id="error"></div>
+
+  <div id="chart-container">
+    <canvas id="ratingChart"></canvas>
+  </div>
+
+  <table id="history-table"></table>
+
+  <script src="app.js"></script>
+</body>
+</html>
